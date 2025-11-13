@@ -5,6 +5,6 @@ openpyxl
 PyMuPDF==1.22.5
 langchain>=0.0.285
 sentence-transformers>=2.2.2
-faiss-cpu==1.7.4  # on many systems this should be installed via conda; pip wheel may vary
+faiss-cpu==1.12.0  # on many systems this should be installed via conda; pip wheel may vary
 ollama>=0.2.0     # python client wrapper for Ollama (if available); langchain uses Ollama wrapper too
 scikit-learn
