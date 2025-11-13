@@ -1,7 +1,6 @@
-# app.py
 from flask import Flask, render_template, request, jsonify
 from werkzeug.utils import secure_filename
-import os, traceback, math, re
+import os, traceback, re
 
 # text extraction
 import fitz  # PyMuPDF
@@ -23,7 +22,7 @@ os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 app.config["UPLOAD_FOLDER"] = UPLOAD_FOLDER
 ALLOWED = {"pdf", "docx", "txt"}
 
-# Load embedding model once (will download on first run)
+# Load embedding model once
 EMBED_MODEL_NAME = "all-MiniLM-L6-v2"
 embed_model = SentenceTransformer(EMBED_MODEL_NAME)
 
@@ -50,12 +49,8 @@ def extract_text(path):
     return text.strip()
 
 def split_sentences(text):
-    # simple sentence splitter (keeps short chunks)
-    # first replace newlines with space
     s = re.sub(r"\s+", " ", text).strip()
-    # split on ., ?, !
     parts = re.split(r'(?<=[\.\?\!])\s+', s)
-    # further split long parts into chunks ~ <800 chars
     chunks = []
     for p in parts:
         p = p.strip()
@@ -64,7 +59,6 @@ def split_sentences(text):
         if len(p) <= 800:
             chunks.append(p)
         else:
-            # split by comma-like breaks
             sub = re.split(r'(?<=,)\s+', p)
             cur = ""
             for item in sub:
@@ -95,7 +89,7 @@ def upload():
     file.save(path)
     return jsonify({"file_name": filename})
 
-# ---------- TF-IDF endpoint (fast) ----------
+# ---------- TF-IDF endpoint ----------
 @app.route("/ask_tfidf", methods=["POST"])
 def ask_tfidf():
     try:
@@ -113,12 +107,10 @@ def ask_tfidf():
         if not text:
             return jsonify({"answer": "File is empty or unreadable"}), 200
 
-        # split into chunks/sentences
         chunks = split_sentences(text)
         if not chunks:
             return jsonify({"answer": "No text extracted"}), 200
 
-        # vectorize chunks + question
         vectorizer = TfidfVectorizer(stop_words="english").fit(chunks + [question])
         doc_vecs = vectorizer.transform(chunks)
         q_vec = vectorizer.transform([question])
@@ -133,7 +125,6 @@ def ask_tfidf():
         if not top:
             return jsonify({"answer": "Not found in file."}), 200
 
-        # Build answer: return top chunk(s)
         answer_text = "\n\n".join([t["text"] for t in top])
         return jsonify({
             "answer": answer_text,
@@ -144,7 +135,7 @@ def ask_tfidf():
         traceback.print_exc()
         return jsonify({"error": "Server error"}), 500
 
-# ---------- Embeddings endpoint (more accurate) ----------
+# ---------- Embeddings endpoint ----------
 @app.route("/ask_embed", methods=["POST"])
 def ask_embed():
     try:
@@ -166,11 +157,10 @@ def ask_embed():
         if not chunks:
             return jsonify({"answer": "No text extracted"}), 200
 
-        # embed chunks in batches (to save memory)
+        # embed chunks
         chunk_embeddings = embed_model.encode(chunks, show_progress_bar=False, convert_to_numpy=True)
         q_emb = embed_model.encode([question], show_progress_bar=False, convert_to_numpy=True)[0]
 
-        # cosine similarity
         def cos_sim(a, b):
             return float(np.dot(a, b) / (np.linalg.norm(a) * np.linalg.norm(b) + 1e-8))
 
@@ -178,7 +168,7 @@ def ask_embed():
         top_idx = np.argsort(sims)[::-1][:4]
         top = []
         for i in top_idx:
-            if sims[i] > 0.15:  # threshold, tuneable
+            if sims[i] > 0.15:
                 top.append({"text": chunks[i], "score": float(sims[i])})
 
         if not top:
@@ -195,5 +185,7 @@ def ask_embed():
         traceback.print_exc()
         return jsonify({"error": "Server error"}), 500
 
+# ---------- MAIN ENTRY ----------
 if __name__ == "__main__":
-    app.run(debug=True)
+    from os import environ
+    app.run(host="0.0.0.0", port=int(environ.get("PORT", 5000)))
