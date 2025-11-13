@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>🧠 AI File Analyzer</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="main-container">
+    <div class="file-panel">
+      <h2>📂 File Upload</h2>
+      <input type="file" id="fileInput" />
+      <select id="mode">
+        <option value="tfidf">TF-IDF (Fast)</option>
+        <option value="embed">Embeddings (Accurate)</option>
+      </select>
+      <button id="saveBtn">💾 Save Responses</button>
+      <button id="clearBtn">🧹 Clear Chat</button>
+    </div>
+
+    <div class="chat-panel neon-border">
+      <div class="header">
+        <h1>🤖 AI File Analyzer</h1>
+      </div>
+      <div class="messages" id="messages"></div>
+      <div class="input-area">
+        <input type="text" id="question" placeholder="Ask your question..." />
+        <button id="askBtn">Send 🚀</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+Artificial Intelligence Industry Overview (2025)
+
+Global Size & Growth:
+- The global AI market size is valued at approximately $638 billion in 2025, projected to reach between $1.2 - $3.68 trillion by 2030-2034, at CAGR rates ranging from 19% to 32%[web:2][web:4][web:9].
+- North America holds the largest market share (~36%), while Asia Pacific is a major growth region[web:2].
+
+Key Segments:
+- Software is the dominating segment (~51% market share), followed by services[web:2].
+- By technology, machine learning leads (>35%), generative AI is fastest growing (~23% CAGR)[web:2].
+
+Major Trends (2025):
+- AI becomes ubiquitous in consumer and enterprise life, with integration into homes, workplaces, and new industry solutions[web:9].
+- Surging investment: Global spending on AI expected to double between 2025 and 2028[web:9].
+- Advancements in AI reasoning, agentic AI, custom silicon for optimized chips[web:6][web:9].
+- Cloud migrations and AI-driven analytics continue to expand[web:6].
+- Ethics, safety, and governance frameworks are central concerns for regulators and enterprises[web:9].
+
+Top Companies:
+- Microsoft, AWS, Google, Meta, Anthropic, OpenAI, Accenture, Deloitte[web:7].
+- OpenAI (ChatGPT, AGI focus, $300 billion+ valuation in early 2025)[web:7].
+- Google (major infrastructure and investments in generative AI)[web:7].
+
+Applications & Industry Impact:
+- Healthcare: AI deployment for medical imaging, EHR management, diagnostics, and workflow automation[web:4].
+- BFSI: Largest end-user vertical, with cybersecurity and operational AI functions growing fast[web:2].
+- Self-driving cars, virtual assistants, predictive analytics, and automation are core drivers across industries[web:4].
+
+Challenges:
+- US trade policy uncertainties affecting chip supply and exports[web:6].
+- Resource constraints (e.g., GPU availability, power)[web:6].
+- Ongoing regulatory focus on ethical AI development, privacy, and governance[web:9].
+
+Future Outlook:
+- Ubiquity of AI in daily life is increasing fast[web:9].
+- Healthcare, cybersecurity, and generative AI expected to see strongest growth through the decade[web:2].
